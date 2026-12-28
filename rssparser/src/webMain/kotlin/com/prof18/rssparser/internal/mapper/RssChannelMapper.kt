@@ -175,7 +175,7 @@ private fun AtomFeedEntity.toRssChannel(baseFeedUrl: String?): RssChannel {
                 link.rel != AtomKeyword.LINK_SELF.value &&
                 link.rel != AtomKeyword.LINK_REL_ENCLOSURE.value
             ) {
-                link(link.generateLink(baseFeedUrl))
+                link(link.generateLink(baseFeedUrl), link.rel)
             }
         }
     }

@@ -294,7 +294,7 @@ try {
 
 - If parsing fails with a `RssParsingException`, the parser retries with an additional malformed-XML cleanup pass.
 - Item and channel image extraction uses fallbacks. For example, iTunes image values are used when RSS image tags are missing.
-- For Atom links, entry links prioritize `rel="alternate"` and avoid non-article relations like `related` media links.
+- For Atom links, feed and entry links prioritize `rel="alternate"`. Entry links also avoid non-article relations like `related` media links.
 - YouTube metadata for `YoutubeItemData` is only extracted from the proper `media:group` scope.
 
 ## Sample projects

@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns='http://www.w3.org/2005/Atom' xmlns:openSearch='http://a9.com/-/spec/opensearchrss/1.0/'>
+    <id>tag:blogger.com,1999:blog-1234567890</id>
+    <updated>2026-10-05T10:00:00.000+02:00</updated>
+    <title type='text'>Example Blog</title>
+    <subtitle type='html'>A blog on Blogger</subtitle>
+    <link rel='http://schemas.google.com/g/2005#feed' type='application/atom+xml' href='https://example.blogspot.com/feeds/posts/default'/>
+    <link rel='self' type='application/atom+xml' href='https://www.blogger.com/feeds/1234567890/posts/default'/>
+    <link rel='alternate' type='text/html' href='https://example.blogspot.com/'/>
+    <link rel='hub' href='http://pubsubhubbub.appspot.com/'/>
+    <link rel='next' type='application/atom+xml' href='https://www.blogger.com/feeds/1234567890/posts/default?start-index=26&amp;max-results=25'/>
+    <openSearch:totalResults>40</openSearch:totalResults>
+    <entry>
+        <id>tag:blogger.com,1999:blog-1234567890.post-1</id>
+        <published>2026-10-05T09:00:00.000+02:00</published>
+        <updated>2026-10-05T10:00:00.000+02:00</updated>
+        <title type='text'>First post</title>
+        <content type='html'>Hello from Blogger.</content>
+        <link rel='replies' type='text/html' href='https://example.blogspot.com/2026/10/first-post.html#comment-form' title='0 Comments'/>
+        <link rel='edit' type='application/atom+xml' href='https://www.blogger.com/feeds/1234567890/posts/default/1'/>
+        <link rel='self' type='application/atom+xml' href='https://www.blogger.com/feeds/1234567890/posts/default/1'/>
+        <link rel='alternate' type='text/html' href='https://example.blogspot.com/2026/10/first-post.html' title='First post'/>
+        <author>
+            <name>Jane Doe</name>
+        </author>
+    </entry>
+</feed>

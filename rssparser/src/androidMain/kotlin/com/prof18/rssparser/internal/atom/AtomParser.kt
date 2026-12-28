@@ -182,7 +182,7 @@ internal fun CoroutineScope.extractAtomContent(
                         ) {
                             when {
                                 insideItem -> channelFactory.articleBuilder.link(link, rel)
-                                !insideItem -> channelFactory.channelBuilder.link(link)
+                                !insideItem -> channelFactory.channelBuilder.link(link, rel)
                             }
                         }
                     }
