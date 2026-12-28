@@ -1,5 +1,7 @@
 package com.prof18.rssparser.model
 
+import com.prof18.rssparser.internal.AtomLinkPriority
+
 public data class RssChannel(
     val title: String?,
     val link: String?,
@@ -22,8 +24,24 @@ public data class RssChannel(
         private var itunesChannelData: ItunesChannelData? = null,
         private var youtubeChannelData: YoutubeChannelData? = null,
     ) {
+        private var linkPriority: Int = AtomLinkPriority.NONE
+
         fun title(title: String?) = apply { this.title = title }
         fun link(link: String?) = apply { this.link = link }
+
+        /**
+         * Sets the link of an Atom feed. A feed can have several of them, for example the next page
+         * (`rel="next"`) or the push server (`rel="hub"`), so only the best one is kept.
+         */
+        fun link(link: String?, rel: String?) = apply {
+            val candidate = link?.takeIf { it.isNotBlank() } ?: return@apply
+            val priority = AtomLinkPriority.fromRel(rel)
+            if (priority > linkPriority) {
+                this.link = candidate
+                linkPriority = priority
+            }
+        }
+
         fun description(description: String?) = apply { this.description = description }
         fun image(image: RssImage?) = apply { this.image = image }
         fun lastBuildDate(lastBuildDate: String?) = apply { this.lastBuildDate = lastBuildDate }

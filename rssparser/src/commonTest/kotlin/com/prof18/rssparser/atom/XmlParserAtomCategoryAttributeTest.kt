@@ -29,7 +29,7 @@ class XmlParserAtomCategoryAttributeTest : XmlParserTestExecutor() {
 
     val expectedChannel = RssChannel(
         title = "Slashdot",
-        link = "http://pubsubhubbub.appspot.com/",
+        link = "https://slashdot.org/",
         description = "News for nerds, stuff that matters",
         image = null,
         lastBuildDate = "2023-05-29T00:14:18+00:00",

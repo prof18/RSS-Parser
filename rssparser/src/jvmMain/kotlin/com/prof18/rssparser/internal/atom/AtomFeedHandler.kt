@@ -61,7 +61,7 @@ internal class AtomFeedHandler(
                     }
                     when {
                         isInsideItem -> channelFactory.articleBuilder.link(link, rel)
-                        else -> channelFactory.channelBuilder.link(link)
+                        else -> channelFactory.channelBuilder.link(link, rel)
                     }
                 }
             }

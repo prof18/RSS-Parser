@@ -17,6 +17,8 @@
 
 package com.prof18.rssparser.model
 
+import com.prof18.rssparser.internal.AtomLinkPriority
+
 public data class RssItem(
     val guid: String?,
     val title: String?,
@@ -71,7 +73,7 @@ public data class RssItem(
         private var rawEnclosure: RawEnclosure? = null,
         private val rawMediaContents: MutableList<RawMediaContent> = mutableListOf(),
     ) {
-        private var linkPriority: Int = LINK_PRIORITY_NONE
+        private var linkPriority: Int = AtomLinkPriority.NONE
 
         fun guid(guid: String?) = apply { this.guid = guid }
         fun title(title: String?) = apply { this.title = title }
@@ -79,7 +81,7 @@ public data class RssItem(
 
         fun link(link: String?, rel: String? = null) = apply {
             val candidate = link?.takeIf { it.isNotBlank() } ?: return@apply
-            val priority = linkPriorityFor(rel)
+            val priority = AtomLinkPriority.fromRel(rel)
             if (priority > linkPriority) {
                 this.link = candidate
                 linkPriority = priority
@@ -182,24 +184,6 @@ public data class RssItem(
                 rawEnclosure = rawEnclosure,
                 rawMediaContents = rawMediaContents.toList(),
             )
-        }
-    }
-
-    private companion object {
-        private const val LINK_PRIORITY_NONE = -1
-        private const val LINK_PRIORITY_RELATED = 0
-        private const val LINK_PRIORITY_OTHER = 1
-        private const val LINK_PRIORITY_MISSING_REL = 2
-        private const val LINK_PRIORITY_ALTERNATE = 3
-
-        private fun linkPriorityFor(rel: String?): Int {
-            val normalized = rel?.lowercase()
-            return when {
-                normalized == "alternate" -> LINK_PRIORITY_ALTERNATE
-                normalized.isNullOrBlank() -> LINK_PRIORITY_MISSING_REL
-                normalized == "related" -> LINK_PRIORITY_RELATED
-                else -> LINK_PRIORITY_OTHER
-            }
         }
     }
 }
