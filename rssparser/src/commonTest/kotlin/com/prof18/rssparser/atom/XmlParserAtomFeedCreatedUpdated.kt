@@ -64,4 +64,14 @@ class XmlParserAtomFeedCreatedUpdated : XmlParserTestExecutor() {
         val channel = parseFeed("atom-feed-created-updated.xml")
         assertEquals(expectedChannel, channel)
     }
+
+    @Test
+    fun publishedDateIsUsedWhenUpdatedComesFirst() = runTest {
+        val channel = parseFeed("atom-feed-updated-first.xml")
+
+        assertEquals(
+            listOf("2026-03-02T08:00:00Z", "2026-02-10T08:00:00Z"),
+            channel.items.map { it.pubDate }
+        )
+    }
 }

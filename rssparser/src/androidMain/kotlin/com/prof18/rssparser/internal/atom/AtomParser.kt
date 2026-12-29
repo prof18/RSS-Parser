@@ -131,7 +131,7 @@ internal fun CoroutineScope.extractAtomContent(
 
                 xmlPullParser.contains(AtomKeyword.ENTRY_PUBLISHED) -> {
                     if (insideItem) {
-                        channelFactory.articleBuilder.pubDateIfNull(xmlPullParser.nextTrimmedText())
+                        channelFactory.articleBuilder.pubDate(xmlPullParser.nextTrimmedText())
                     }
                 }
 
