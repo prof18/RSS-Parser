@@ -1,7 +1,13 @@
 import kotlinx.validation.ExperimentalBCVApi
+import org.jetbrains.kotlin.gradle.targets.js.nodejs.NodeJsRootExtension
+import org.jetbrains.kotlin.gradle.targets.js.nodejs.NodeJsRootPlugin
+import org.jetbrains.kotlin.gradle.targets.js.yarn.YarnPlugin
+import org.jetbrains.kotlin.gradle.targets.js.yarn.YarnRootExtension
 import org.jetbrains.kotlin.gradle.targets.native.tasks.KotlinNativeTest
 import org.jetbrains.kotlin.gradle.targets.wasm.nodejs.WasmNodeJsRootExtension
 import org.jetbrains.kotlin.gradle.targets.wasm.nodejs.WasmNodeJsRootPlugin
+import org.jetbrains.kotlin.gradle.targets.wasm.yarn.WasmYarnPlugin
+import org.jetbrains.kotlin.gradle.targets.wasm.yarn.WasmYarnRootExtension
 
 plugins {
     alias(libs.plugins.android.application) apply false
@@ -35,6 +41,27 @@ apiValidation {
 // non-module wasm test bundle, which breaks wasmJsBrowserTest. Later webpack versions rewrite it.
 plugins.withType<WasmNodeJsRootPlugin> {
     the<WasmNodeJsRootExtension>().versions.webpack.version = "5.112.2"
+}
+
+// Kotlin 2.5.0 defaults to Mocha 11, which pulls in vulnerable diff and serialize-javascript.
+plugins.withType<NodeJsRootPlugin> {
+    the<NodeJsRootExtension>().versions.mocha.version = "12.0.3"
+}
+
+// Ktor requests ws 8.20.1 on both web targets.
+val patchedWsVersion = "8.23.4"
+plugins.withType<YarnPlugin> {
+    the<YarnRootExtension>().apply {
+        resolution("ws", patchedWsVersion)
+        // Keep Karma's legacy glob and minimatch APIs intact.
+        resolution("**/mocha/glob", "15.0.19")
+        resolution("**/mocha/minimatch", "11.0.30")
+        resolution("**/karma-webpack/minimatch", "11.0.30")
+    }
+}
+
+plugins.withType<WasmYarnPlugin> {
+    the<WasmYarnRootExtension>().resolution("ws", patchedWsVersion)
 }
 
 allprojects {
