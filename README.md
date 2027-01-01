@@ -76,6 +76,11 @@ allprojects {
 
 ### Breaking changes
 
+#### Version 6.3.0
+
+With the move to Kotlin 2.5, RSS Parser no longer publishes the `macosX64`, `tvosX64`, or `watchosX64` targets.
+The Arm64 targets for these platforms and the `iosX64` target remain available.
+
 #### Version 6.2.0
 
 `RssItem` now exposes every `media:content` element through `rawMediaContents: List<RawMediaContent>`, and `RawMediaContent` gained `width` and `height`.
