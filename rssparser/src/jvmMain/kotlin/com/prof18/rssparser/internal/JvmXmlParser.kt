@@ -12,6 +12,7 @@ import org.xml.sax.InputSource
 import org.xml.sax.SAXParseException
 import org.xml.sax.helpers.DefaultHandler
 import java.io.InputStream
+import java.io.StringReader
 import java.nio.charset.Charset
 import javax.xml.parsers.SAXParserFactory
 
@@ -59,6 +60,10 @@ private class SaxFeedHandler(
 
     fun getChannel(): RssChannel =
         requireNotNull(feedHandler).buildRssChannel()
+
+    // Keep DOCTYPE support without letting the feed open files or make network requests.
+    override fun resolveEntity(publicId: String?, systemId: String?): InputSource =
+        InputSource(StringReader(""))
 
     override fun startElement(
         uri: String?,
