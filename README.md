@@ -292,6 +292,7 @@ try {
 
 ## Parser behavior notes
 
+- On the JVM, the parser accepts `DOCTYPE` declarations and expands inline entities. It treats external entities as empty and skips external DTDs without opening files or making network requests.
 - If parsing fails with a `RssParsingException`, the parser retries with an additional malformed-XML cleanup pass.
 - Item and channel image extraction uses fallbacks. For example, iTunes image values are used when RSS image tags are missing.
 - For Atom links, feed and entry links prioritize `rel="alternate"`. Entry links also avoid non-article relations like `related` media links.
