@@ -16,7 +16,7 @@ With **RSS Parser**, you can fetch plenty of useful information from any RSS cha
     - [Breaking changes](#breaking-changes)
 - [Available data](#available-data)
 - [Usage](#usage)
-    - [Creating a RssParser instance](#creating-a-rssparser-instance)
+    - [Creating a RssParser instance](#creating-an-rssparser-instance)
         - [Builder](#builder)
     - [RSS Parsing from URL](#rss-parsing-from-url)
     - [RSS Parsing from string](#rss-parsing-from-string)
